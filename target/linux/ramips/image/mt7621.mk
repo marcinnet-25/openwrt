@@ -4018,6 +4018,20 @@ define Device/zyxel_lte5398-m904
 endef
 TARGET_DEVICES += zyxel_lte5398-m904
 
+define Device/zyxel_lte7480-m804
+  $(Device/nand)
+  DEVICE_VENDOR := Zyxel
+  DEVICE_MODEL := LTE7480-M804
+  KERNEL_SIZE := 31488k
+  DEVICE_PACKAGES := kmod-mt7603 kmod-usb3 kmod-usb-net-qmi-wwan kmod-usb-serial-option uqmi
+  KERNEL := $(KERNEL_DTB) | uImage lzma | \
+   zytrx-header $$(DEVICE_MODEL) $$(VERSION_DIST)-$$(REVISION)
+  KERNEL_INITRAMFS := $(KERNEL_DTB) | uImage lzma | \
+   zytrx-header $$(DEVICE_MODEL) 9.99(ABRA.9)$$(VERSION_DIST)-recovery
+  KERNEL_INITRAMFS_SUFFIX := -recovery.bin
+endef
+TARGET_DEVICES += zyxel_lte7480-m804
+
 define Device/zyxel_lte7490-m904
   $(Device/nand)
   DEVICE_VENDOR := Zyxel
